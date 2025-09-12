@@ -1,0 +1,52 @@
+classDiagram
+
+    class Usuario {
+        -String nome
+        -String email
+        -String senha
+        +boolean login()
+        +void logout()
+    }
+
+    class Instrutor {
+        -String biografia
+        +void criarCurso()
+        +void gerenciarCurso()
+    }
+
+    class Aluno {
+        -Map progresso
+        +void inscrever(Curso)
+        +double verProgresso(Curso)
+    }
+
+    class Curso {
+        -String titulo
+        -String descricao
+        +void adicionarLicao(Licao)
+        +void removerLicao(Licao)
+    }
+
+    class Licao {
+        #String titulo
+        #int ordem
+    }
+
+    class LicaoVideo {
+        -String url
+        -int duracaoMinutos
+    }
+
+    class LicaoTexto {
+        -String conteudo
+    }
+
+    Usuario <|-- Instrutor
+    Usuario <|-- Aluno
+
+    Licao <|-- LicaoVideo
+    Licao <|-- LicaoTexto
+
+    Instrutor "1" -- "*" Curso : ministra
+    Aluno "*" -- "*" Curso : inscrito-em
+    Curso "1" -- "*" Licao : contem
